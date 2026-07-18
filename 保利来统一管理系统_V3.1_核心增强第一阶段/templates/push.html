@@ -1,0 +1,10 @@
+{% set heading="消息推送" %}{% set body %}
+<div class="two"><div class="card"><h2>推送任务</h2><form method="post">
+<label>目标</label><select name="target"><option value="all">全部通道群</option>{% for g in groups %}<option value="{{g.chat_id}}">{{g.title}}</option>{% endfor %}</select>
+<label>内容</label><select name="mode"><option value="channels">当前通道列表</option><option value="custom">自定义消息</option></select>
+<textarea name="custom_text" placeholder="自定义消息"></textarea>
+<label>安全确认</label><input name="confirm" placeholder="请输入：确认推送">
+<button class="primary">立即推送</button></form></div>
+<div class="card"><h2>通道预览</h2><pre style="white-space:pre-wrap">{{preview|striptags}}</pre></div></div>
+<div class="card"><h2>最近推送记录</h2><table><tr><th>时间</th><th>目标</th><th>类型</th><th>成功</th><th>失败</th></tr>{% for r in logs %}<tr><td>{{r.created_at}}</td><td>{{r.target}}</td><td>{{r.content_type}}</td><td>{{r.success_count}}</td><td>{{r.failed_count}}</td></tr>{% endfor %}</table></div>
+{% endset %}{% include "base.html" %}

@@ -1,0 +1,6 @@
+flask
+python-telegram-bot
+python-dotenv
+requests
+openpyxl
+waitress

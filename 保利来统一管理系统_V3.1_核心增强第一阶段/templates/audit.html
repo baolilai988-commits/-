@@ -1,0 +1,1 @@
+{% set heading="操作日志" %}{% set body %}<div class="card"><table><thead><tr><th>时间</th><th>操作人</th><th>动作</th><th>目标</th><th>详情</th></tr></thead><tbody>{% for r in logs %}<tr><td>{{r.created_at}}</td><td>{{r.actor}}</td><td>{{r.action}}</td><td>{{r.target}}</td><td>{{r.detail}}</td></tr>{% endfor %}</tbody></table></div>{% endset %}{% include "base.html" %}

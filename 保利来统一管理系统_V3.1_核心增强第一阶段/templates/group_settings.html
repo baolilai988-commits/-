@@ -1,0 +1,7 @@
+{% set heading="群财务设置" %}{% set body %}
+<div class="card" style="max-width:650px"><h2>{{group.title if group else row.chat_id}}</h2><form method="post">
+<label><input style="width:auto" type="checkbox" name="allow_negative" {% if row.allow_negative %}checked{% endif %}> 允许负余额下发</label>
+<label>重复账目拦截秒数</label><input type="number" name="duplicate_seconds" value="{{row.duplicate_seconds}}">
+<label>大额下发阈值（预留审核）</label><input type="number" step="0.01" name="large_debit_threshold" value="{{row.large_debit_threshold}}">
+<button class="primary">保存设置</button></form></div>
+{% endset %}{% include "base.html" %}
